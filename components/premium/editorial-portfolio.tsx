@@ -77,42 +77,24 @@ export function EditorialPortfolio() {
       <header data-hero-section className="editorial-hero">
         <EditorialHeroNeural />
         <EditorialHeroMesh />
-        <div className="editorial-wrap editorial-hero-inner" data-hero-parallax>
-          <div data-hero-kicker className="editorial-kicker">
-            Senior Full-Stack Engineer — Est. 2020
-          </div>
+        <div className="editorial-wrap editorial-hero-inner">
+          <div className="editorial-kicker">Senior Full-Stack Engineer — Est. 2020</div>
           <h1 className="editorial-hero-title">
-            <span className="editorial-hero-row" data-hero-line>
-              <span className="editorial-hero-name-word" data-hero-name-word>
-                Muhammad
-              </span>
+            <span className="editorial-hero-row">
+              <span className="editorial-hero-name-word">Muhammad</span>
             </span>
-            <span className="editorial-hero-row" data-hero-line>
-              <span className="editorial-hero-name-word" data-hero-name-word>
+            <span className="editorial-hero-row">
+              <span className="editorial-hero-name-word">
                 Farrukh<em>.</em>
               </span>
             </span>
           </h1>
           <div className="editorial-hsub">
             <div className="editorial-hsub-content">
-              <p className="editorial-hero-tagline" data-hero-tagline>
-                Ships fast. Owns outcomes. Built to last.
-              </p>
-              <p className="editorial-hero-tagline-sub" aria-label={HERO_SUBLINE}>
-                {HERO_SUBLINE.split(' ').map((word, i) => (
-                  <span
-                    key={`${word}-${i}`}
-                    className="editorial-hero-tagline-sub-word"
-                    data-hero-sub-word
-                  >
-                    {word}
-                  </span>
-                ))}
-              </p>
-              <div data-hero-fade>
-                <HeroRotatingBody />
-              </div>
-              <ul className="editorial-hero-badges" data-hero-fade aria-label="Core strengths">
+              <p className="editorial-hero-tagline">Ships fast. Owns outcomes. Built to last.</p>
+              <p className="editorial-hero-tagline-sub">{HERO_SUBLINE}</p>
+              <HeroRotatingBody />
+              <ul className="editorial-hero-badges" aria-label="Core strengths">
                 <li className="editorial-hero-badges-featured">
                   <span className="editorial-hero-badge-star" aria-hidden>
                     *

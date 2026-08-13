@@ -7,10 +7,10 @@ import { createPortal } from 'react-dom'
 import { BashLine, Terminal } from '@/components/ui/terminal'
 import { editorialExperience, editorialProfile } from '@/data/editorial-portfolio'
 
-const TYPING_MS = 42
-const OUTPUT_MS = 28
-const LINE_PAUSE_MS = 140
-const OUTPUT_PAUSE_MS = 90
+const TYPING_MS = 16
+const OUTPUT_MS = 10
+const LINE_PAUSE_MS = 45
+const OUTPUT_PAUSE_MS = 28
 
 type ScriptStep =
   | { kind: 'command'; text: string }
@@ -249,7 +249,7 @@ export function HeroResumeBuild() {
     setRows([])
     setProgress(0)
     document.body.style.overflow = 'hidden'
-    await wait(80)
+    await wait(40)
 
     const cleanupParallax = runParallax()
     const script = buildScript()
@@ -291,10 +291,10 @@ export function HeroResumeBuild() {
 
     setProgress(100)
     playComplete()
-    await wait(280)
+    await wait(160)
     triggerDownload()
     window.open(editorialProfile.resumeUrl, '_blank', 'noopener,noreferrer')
-    await wait(520)
+    await wait(280)
     cleanupParallax?.()
     document.body.style.overflow = ''
     setBuilding(false)

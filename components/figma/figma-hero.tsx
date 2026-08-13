@@ -57,7 +57,7 @@ export function FigmaHero() {
         transition={{ delay: 0.45, duration: 0.5 }}
         className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-[var(--figma-muted)] md:text-base"
       >
-        With 7+ years of experience, I architect high-throughput backends and polished frontends as a{' '}
+        With 6+ years of experience, I architect high-throughput backends and polished frontends as a{' '}
         <span className="figma-highlight">Senior Full Stack Engineer</span>. From AWS IoT pipelines to PostgreSQL
         performance tuning, I turn complex requirements into reliable products.
       </motion.p>

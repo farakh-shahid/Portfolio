@@ -12,7 +12,7 @@ export const premiumProfile = {
 }
 
 export const premiumAbout =
-  'Full-stack engineer focused on scalable, high-performance web apps — optimizing performance, cutting latency, and improving UX. Strong across the full cycle: JS/TS, React, Next.js, Node, NestJS, AWS, plus DevOps, Docker, and CI/CD.'
+  'Senior full-stack engineer with 6+ years building production web apps, cloud-native platforms, IoT systems, and AI/RAG pipelines — TypeScript, React, Next.js, Node, NestJS, PostgreSQL, Redis, AWS, and Azure.'
 
 export const premiumSkills = [
   {
@@ -86,50 +86,53 @@ export const premiumExperience: PremiumExperience[] = [
     role: 'Senior Software Engineer',
     company: 'Terrasmart',
     location: 'California (US)',
-    period: '2024–Present',
+    period: 'Dec 2024–Present',
     outcome:
-      'AWS IoT Core + MQTT for real-time solar-site device comms; Redis caching & query optimization; AWS Cognito auth with MFA; RTK Query/React Query/Redux Saga reliability; CI/CD pipelines; AWS Secrets Manager.',
+      'Lead a 10-engineer team; AWS IoT Core + MQTT for 400+ sites / 30k+ devices (3–4M msgs/day); insert-only Postgres + Redis Pub/Sub; four event-driven Lambdas on SQS.',
     metrics: [
-      { value: '+20%', label: 'performance' },
-      { value: '-15%', label: 'API failures' },
+      { value: '60%+', label: 'DB performance' },
+      { value: '40%', label: 'faster Lambdas' },
     ],
-    stack: ['AWS IoT Core', 'MQTT', 'Redis', 'Cognito', 'RTK Query', 'CI/CD'],
+    stack: ['AWS IoT Core', 'MQTT', 'Lambda', 'SQS', 'PostgreSQL', 'Redis'],
   },
   {
     role: 'Senior Software Engineer',
-    company: 'Greeka',
-    location: 'Greece (Remote)',
-    period: '2024',
+    company: 'Futurenostics',
+    location: 'Islamabad',
+    period: 'May 2024–Dec 2024',
     outcome:
-      'Re-architected a ferry-booking platform from PHP to NestJS + TypeORM + PostgreSQL; RabbitMQ inter-service messaging; Stripe payments; JWT auth; responsive Next.js + Tailwind UI.',
-    metrics: [{ value: '-30%', label: 'vulnerabilities' }],
-    stack: ['NestJS', 'TypeORM', 'PostgreSQL', 'RabbitMQ', 'Stripe', 'Next.js'],
+      'NestJS/Express backends with rate limiting and idempotency; LLM meeting intelligence (~100 transcripts/week); RAG with PostgreSQL + pgvector; AWS + Azure serverless.',
+    metrics: [
+      { value: 'RAG', label: 'pgvector pipelines' },
+      { value: '~100', label: 'transcripts/week' },
+    ],
+    stack: ['NestJS', 'pgvector', 'PostgreSQL', 'AWS', 'Azure', 'LLMs'],
   },
   {
     role: 'Senior Software Engineer',
     company: 'Devsinc',
     location: 'San Francisco (US)',
-    period: '2022–2024',
+    period: 'Jun 2022–May 2024',
     outcome:
-      'Microservices for a high-traffic e-commerce platform (Node.js); multi-tenant infra with load balancing + API gateway; AWS S3 + Cloudinary; Redis; MongoDB.',
+      'Scalable Node/NestJS backends and full-stack React/Vue features; Redis caching; JWT/RBAC security; Stripe and multi-tenant API design.',
     metrics: [
-      { value: '+30%', label: 'interaction speed' },
-      { value: '-12%', label: 'bounce rate' },
+      { value: 'JWT', label: 'RBAC security' },
+      { value: 'Redis', label: 'caching layer' },
     ],
-    stack: ['Node.js', 'Microservices', 'AWS S3', 'Redis', 'MongoDB', 'API Gateway'],
+    stack: ['NestJS', 'React', 'Vue', 'Redis', 'PostgreSQL', 'Stripe'],
   },
   {
     role: 'Software Engineer',
     company: 'Bitnine Global',
     location: 'Vancouver (CA)',
-    period: '2020–2022',
+    period: 'Feb 2020–Jun 2022',
     outcome:
-      "Built Bitnine's site in Next.js; full-stack React/Node/Express; REST + GraphQL APIs; reusable component library.",
+      'Led Next.js frontend for a production platform; reusable React libraries; full-stack React/Node/Express apps with Redux, React Query, and Zustand.',
     metrics: [
-      { value: '+30%', label: 'load speed' },
-      { value: '+30%', label: 'dev speed' },
+      { value: '+20%', label: 'system performance' },
+      { value: 'UI lib', label: 'reusable components' },
     ],
-    stack: ['Next.js', 'React', 'Node.js', 'Express', 'GraphQL', 'REST'],
+    stack: ['Next.js', 'React', 'Node.js', 'Express', 'Redux', 'Zustand'],
   },
 ]
 

@@ -85,80 +85,6 @@ export function useEditorialMotion(enabled: boolean) {
 
     // experience progress line — handled in EditorialExperience
 
-    const nameWords = gsap.utils.toArray<HTMLElement>('[data-hero-name-word]')
-    const subWords = gsap.utils.toArray<HTMLElement>('[data-hero-sub-word]')
-    const heroFade = gsap.utils.toArray<HTMLElement>('[data-hero-fade]')
-
-    gsap.set(nameWords, { y: -180, opacity: 0, rotate: (i) => (i % 2 === 0 ? -7 : 6) })
-    gsap.set(subWords, { x: 64, y: -32, opacity: 0 })
-    gsap.set('[data-hero-kicker], [data-hero-tagline]', { y: 22, opacity: 0 })
-    gsap.set(heroFade, { y: 26, opacity: 0 })
-
-    const runHeroEntrance = () => {
-      const tl = gsap.timeline({ defaults: { ease: 'power4.out' } })
-
-      tl.to('[data-hero-kicker]', { y: 0, opacity: 1, duration: 0.75 }, 0)
-        .to(
-          nameWords,
-          {
-            y: 0,
-            opacity: 1,
-            rotate: 0,
-            duration: 1.25,
-            stagger: 0.2,
-            ease: 'power4.out',
-          },
-          0.06,
-        )
-        .to('[data-hero-tagline]', { y: 0, opacity: 1, duration: 0.95 }, '-=0.55')
-        .to(
-          subWords,
-          {
-            x: 0,
-            y: 0,
-            opacity: 1,
-            duration: 1.05,
-            stagger: 0.042,
-            ease: 'power3.out',
-          },
-          '-=0.42',
-        )
-        .to(heroFade, { y: 0, opacity: 1, duration: 0.95, stagger: 0.12 }, '-=0.5')
-    }
-
-    window.addEventListener('editorial:intro-complete', runHeroEntrance, { once: true })
-
-    const hero = document.querySelector('[data-hero-section]')
-    if (hero) {
-      const mobileHero = window.matchMedia('(max-width: 760px)').matches
-
-      if (!mobileHero) {
-        gsap.to('[data-hero-parallax]', {
-          y: -90,
-          scale: 0.93,
-          opacity: 0.35,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: hero,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 1.1,
-          },
-        })
-
-        gsap.to(hero, {
-          opacity: 0.55,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: hero,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 1.5,
-          },
-        })
-      }
-    }
-
     gsap.utils.toArray<HTMLElement>('[data-section-entry]').forEach((section) => {
       gsap.from(section, {
         y: 56,
@@ -225,7 +151,6 @@ export function useEditorialMotion(enabled: boolean) {
 
     return () => {
       window.removeEventListener('editorial:scroll-top', onScrollTop)
-      window.removeEventListener('editorial:intro-complete', runHeroEntrance)
       gsap.ticker.remove(tick)
       if (marqueeTick) gsap.ticker.remove(marqueeTick)
       lenis.destroy()

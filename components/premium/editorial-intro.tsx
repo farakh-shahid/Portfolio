@@ -99,72 +99,114 @@ function ConstructionField({ reduced }: { reduced: boolean }) {
   )
 }
 
-// The A construction emblem (bigger, slower)
+// The F construction emblem — letter-first, guides stay quiet
 function IntroEmblem({ reduced }: { reduced: boolean }) {
   return (
     <svg className="editorial-intro-emblem" viewBox="0 0 200 200" aria-hidden role="presentation">
       <g>
+        {/* quiet construction ring */}
         <DrawPath
           reduced={reduced}
-          d="M 100 24 A 76 76 0 1 1 99.5 24"
-          delay={0.2}
-          duration={2.1}
-          opacity={0.4}
-          strokeWidth={0.9}
-        />
-        <DrawPath
-          reduced={reduced}
-          d="M 100 52 A 48 48 0 1 1 99.6 52"
-          delay={0.35}
-          duration={1.8}
-          opacity={0.32}
+          d="M 100 22 A 78 78 0 1 1 99.5 22"
+          delay={0.15}
+          duration={2.0}
+          opacity={0.22}
           strokeWidth={0.8}
         />
+        {/* alignment guides that reinforce the F (not an X) */}
         <DrawPath
           reduced={reduced}
-          d="M 36 36 L 164 164"
+          d="M 100 28 L 100 172"
+          delay={0.3}
+          duration={1.6}
+          opacity={0.12}
+          strokeWidth={0.7}
+        />
+        <DrawPath
+          reduced={reduced}
+          d="M 28 100 L 172 100"
+          delay={0.4}
+          duration={1.6}
+          opacity={0.12}
+          strokeWidth={0.7}
+        />
+        <DrawPath
+          reduced={reduced}
+          d="M 62 44 L 156 44"
           delay={0.5}
-          duration={1.8}
-          opacity={0.34}
-          strokeWidth={0.8}
+          duration={1.4}
+          opacity={0.16}
+          strokeWidth={0.7}
         />
         <DrawPath
           reduced={reduced}
-          d="M 164 36 L 36 164"
-          delay={0.6}
-          duration={1.8}
-          opacity={0.34}
-          strokeWidth={0.8}
+          d="M 62 102 L 148 102"
+          delay={0.55}
+          duration={1.4}
+          opacity={0.16}
+          strokeWidth={0.7}
         />
+
+        {/* F stem */}
         <DrawPath
           reduced={reduced}
-          d="M 62 172 L 100 60 L 138 172"
-          delay={0.75}
-          duration={1.9}
-          opacity={0.92}
-          strokeWidth={1.2}
+          d="M 74 44 L 74 166"
+          delay={0.7}
+          duration={1.85}
+          opacity={1}
+          strokeWidth={2.6}
         />
+        {/* F top bar (longest) */}
         <DrawPath
           reduced={reduced}
-          d="M 80 128 L 120 128"
-          delay={1.05}
-          duration={1.2}
-          opacity={0.85}
-          strokeWidth={1.2}
+          d="M 74 44 L 152 44"
+          delay={0.95}
+          duration={1.25}
+          opacity={1}
+          strokeWidth={2.6}
+        />
+        {/* F mid bar (shorter) */}
+        <DrawPath
+          reduced={reduced}
+          d="M 74 102 L 138 102"
+          delay={1.2}
+          duration={1.15}
+          opacity={1}
+          strokeWidth={2.6}
         />
       </g>
-      {!reduced ? (
-        <motion.circle
-          cx="100"
-          cy="60"
-          r="2.8"
-          className="editorial-intro-emblem-node"
-          initial={{ scale: 0, opacity: 0 }}
-          animate={{ scale: 1, opacity: 0.9 }}
-          transition={{ delay: 2.1, duration: 0.5, ease: 'easeOut' }}
-        />
-      ) : (
-        <circle cx="100" cy="60" r="2.8" className="editorial-intro-emblem-node" opacity={0.9} />
+
+      {/* corner + tip nodes so the letter reads as constructed F */}
+      {(
+        [
+          [74, 44],
+          [152, 44],
+          [74, 102],
+          [138, 102],
+          [74, 166],
+        ] as const
+      ).map(([cx, cy], i) =>
+        !reduced ? (
+          <motion.circle
+            key={`${cx}-${cy}`}
+            cx={cx}
+            cy={cy}
+            r={i === 0 ? 3.2 : 2.4}
+            className="editorial-intro-emblem-node"
+            initial={{ scale: 0, opacity: 0 }}
+            animate={{ scale: 1, opacity: 0.95 }}
+            transition={{ delay: 2.0 + i * 0.08, duration: 0.4, ease: 'easeOut' }}
+          />
+        ) : (
+          <circle
+            key={`${cx}-${cy}`}
+            cx={cx}
+            cy={cy}
+            r={i === 0 ? 3.2 : 2.4}
+            className="editorial-intro-emblem-node"
+            opacity={0.95}
+          />
+        ),
       )}
     </svg>
   )

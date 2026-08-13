@@ -328,35 +328,35 @@ export function ClassicPortfolio() {
               <div>
                 <div className="xp-top">
                   <h3 className="xp-role">Senior Software Engineer</h3>
-                  <span className="xp-date">Jun 2024 — Present</span>
+                  <span className="xp-date">Dec 2024 — Present</span>
                 </div>
                 <p className="xp-org">
                   Terrasmart <span>{' // '}California, US</span>
                 </p>
                 <p className="xp-desc">
-                  Built the platform connecting IoT devices across a live solar site — configuring AWS IoT Core and MQTT command flows so the controller and edge devices stay in sync, with secure access handled through Cognito and MFA.
+                  Lead a cross-functional team of 10 shipping AWS IoT Core + MQTT for 400+ solar sites and 30,000+ devices — processing 3–4 million telemetry messages daily across Lambda, SQS, PostgreSQL, and Redis.
                 </p>
                 <div className="deltas">
                   <div className="delta">
-                    <span className="delta-val">+20%</span>
-                    <span className="delta-txt">application performance via Redis caching and query optimization</span>
+                    <span className="delta-val">60%+</span>
+                    <span className="delta-txt">database performance via insert-only writes and Redis Pub/Sub</span>
                   </div>
                   <div className="delta">
-                    <span className="delta-val">−15%</span>
-                    <span className="delta-txt">API request failures with RTK Query, React Query and Redux Saga</span>
+                    <span className="delta-val">40%</span>
+                    <span className="delta-txt">faster Lambdas with Redis locking and identifier caching</span>
                   </div>
                   <div className="delta">
-                    <span className="delta-val">+22%</span>
-                    <span className="delta-txt">state-change efficiency across the client</span>
+                    <span className="delta-val">4 Lambdas</span>
+                    <span className="delta-txt">event-driven services replacing a monolithic processor</span>
                   </div>
                 </div>
                 <div className="xp-stack">
                   <span>AWS IoT Core</span>
-                  <span>Cognito</span>
-                  <span>Secrets Manager</span>
                   <span>MQTT</span>
+                  <span>Lambda</span>
+                  <span>SQS</span>
+                  <span>PostgreSQL</span>
                   <span>Redis</span>
-                  <span>React</span>
                 </div>
               </div>
             </article>
@@ -365,31 +365,31 @@ export function ClassicPortfolio() {
               <div>
                 <div className="xp-top">
                   <h3 className="xp-role">Senior Software Engineer</h3>
-                  <span className="xp-date">Jun 2024 — Dec 2024</span>
+                  <span className="xp-date">May 2024 — Dec 2024</span>
                 </div>
                 <p className="xp-org">
-                  Greeka <span>{' // '}Greece · Remote</span>
+                  Futurenostics <span>{' // '}Islamabad</span>
                 </p>
                 <p className="xp-desc">
-                  Revamped a ferry-booking system, migrating it off legacy PHP onto NestJS with TypeORM and PostgreSQL, and wiring services together with RabbitMQ. Designed the responsive front end in Next.js and Tailwind, with Stripe checkout end to end.
+                  Built scalable NestJS/Node backends and AI pipelines — RAG with PostgreSQL + pgvector, LLM meeting intelligence (~100 transcripts/week), and serverless services on AWS and Azure.
                 </p>
                 <div className="deltas">
                   <div className="delta">
-                    <span className="delta-val">−30%</span>
-                    <span className="delta-txt">security vulnerabilities via JWT auth and hardened protocols</span>
+                    <span className="delta-val">RAG</span>
+                    <span className="delta-txt">document chunking, embeddings, and semantic retrieval with pgvector</span>
                   </div>
                   <div className="delta">
-                    <span className="delta-val">PHP→Nest</span>
-                    <span className="delta-txt">full backend migration with strict TypeScript typing</span>
+                    <span className="delta-val">~100/wk</span>
+                    <span className="delta-txt">meeting transcripts processed through LLM workflows</span>
                   </div>
                 </div>
                 <div className="xp-stack">
                   <span>NestJS</span>
-                  <span>TypeORM</span>
+                  <span>pgvector</span>
                   <span>PostgreSQL</span>
-                  <span>RabbitMQ</span>
-                  <span>Next.js</span>
-                  <span>Stripe</span>
+                  <span>AWS</span>
+                  <span>Azure</span>
+                  <span>LLMs</span>
                 </div>
               </div>
             </article>
@@ -404,29 +404,29 @@ export function ClassicPortfolio() {
                   Devsinc <span>{' // '}San Francisco, US</span>
                 </p>
                 <p className="xp-desc">
-                  Designed and deployed a microservices architecture for a high-traffic e-commerce platform — multi-tenant infrastructure behind an API gateway and load balancing, built to absorb concurrent users without flinching.
+                  Designed scalable NestJS/Node backends and full-stack React/Vue features for multi-tenant enterprise apps — Redis caching, JWT/RBAC security, and Stripe payment integrations.
                 </p>
                 <div className="deltas">
                   <div className="delta">
-                    <span className="delta-val">+30%</span>
-                    <span className="delta-txt">user-interaction speed across Vue and React interfaces</span>
+                    <span className="delta-val">JWT + RBAC</span>
+                    <span className="delta-txt">auth, audit logging, and secure service-to-service communication</span>
                   </div>
                   <div className="delta">
-                    <span className="delta-val">−12%</span>
-                    <span className="delta-txt">bounce rate from the faster, more responsive UI</span>
+                    <span className="delta-val">Redis</span>
+                    <span className="delta-txt">caching and query optimization for faster read paths</span>
                   </div>
                   <div className="delta">
-                    <span className="delta-val">+20%</span>
-                    <span className="delta-txt">overall performance through Redis caching and query tuning</span>
+                    <span className="delta-val">Stripe</span>
+                    <span className="delta-txt">payments and third-party API integrations end to end</span>
                   </div>
                 </div>
                 <div className="xp-stack">
-                  <span>Node.js</span>
-                  <span>Microservices</span>
-                  <span>Vue</span>
+                  <span>NestJS</span>
                   <span>React</span>
-                  <span>MongoDB</span>
-                  <span>AWS S3</span>
+                  <span>Vue</span>
+                  <span>Redis</span>
+                  <span>PostgreSQL</span>
+                  <span>Stripe</span>
                 </div>
               </div>
             </article>
@@ -441,20 +441,20 @@ export function ClassicPortfolio() {
                   Bitnine Global <span>{' // '}Vancouver, CA</span>
                 </p>
                 <p className="xp-desc">
-                  Led the build of Bitnine&apos;s official site in Next.js and shipped full-stack apps on React, Node and Express. Drove backend development of REST and GraphQL APIs, and a library of reusable React components for the team.
+                  Led frontend development for a production Next.js platform, built reusable React component libraries, and shipped full-stack React/Node/Express apps with Redux, React Query, and Zustand.
                 </p>
                 <div className="deltas">
                   <div className="delta">
-                    <span className="delta-val">+30%</span>
-                    <span className="delta-txt">page-load speed on the company site</span>
-                  </div>
-                  <div className="delta">
-                    <span className="delta-val">+30%</span>
-                    <span className="delta-txt">development velocity from a reusable component library</span>
-                  </div>
-                  <div className="delta">
                     <span className="delta-val">+20%</span>
-                    <span className="delta-txt">system performance via optimized REST &amp; GraphQL APIs</span>
+                    <span className="delta-txt">system performance via optimized APIs and efficient code practices</span>
+                  </div>
+                  <div className="delta">
+                    <span className="delta-val">UI lib</span>
+                    <span className="delta-txt">reusable React components accelerating feature delivery</span>
+                  </div>
+                  <div className="delta">
+                    <span className="delta-val">Next.js</span>
+                    <span className="delta-txt">production platform frontend ownership end to end</span>
                   </div>
                 </div>
                 <div className="xp-stack">
@@ -462,8 +462,8 @@ export function ClassicPortfolio() {
                   <span>React</span>
                   <span>Node.js</span>
                   <span>Express</span>
-                  <span>GraphQL</span>
-                  <span>Redux / Zustand</span>
+                  <span>Redux</span>
+                  <span>Zustand</span>
                 </div>
               </div>
             </article>
