@@ -1,0 +1,310 @@
+/**
+ * Trial: main editorial portfolio → Quiet Precision palette & type scale.
+ * Toggle via `editorial--quiet-trial` on the editorial root.
+ */
+
+.editorial.editorial--quiet-trial {
+  --bg: #ffffff;
+  --bg2: #fafafa;
+  --ink: #111113;
+  --muted: #5b5b63;
+  --dim: #5b5b63;
+  --accent: #2c46f5;
+  --accent-soft: #4d63f7;
+  --gold: var(--accent);
+  --gold-soft: var(--accent-soft);
+  --green: #16a34a;
+  --line: #eaeaec;
+  --line2: #d4d4d8;
+  --heading: var(--font-geist-sans), system-ui, sans-serif;
+  --serif: var(--font-geist-sans), system-ui, sans-serif;
+  --body: var(--font-geist-sans), system-ui, sans-serif;
+  --mono: var(--font-geist-mono), ui-monospace, monospace;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  line-height: 1.65;
+}
+
+html:has(.editorial--quiet-trial),
+body:has(.editorial--quiet-trial) {
+  background-color: #ffffff;
+  color: #4a4a52;
+}
+
+html:has(.editorial--quiet-trial) {
+  scrollbar-color: color-mix(in oklab, #2c46f5 45%, transparent) #ffffff;
+}
+
+html:has(.editorial--quiet-trial) ::-webkit-scrollbar-track,
+html:has(.editorial--quiet-trial) ::-webkit-scrollbar-corner {
+  background: #ffffff;
+}
+
+html:has(.editorial--quiet-trial) ::-webkit-scrollbar-thumb {
+  border-color: #ffffff;
+  background: linear-gradient(#2c46f5, #4d63f7);
+}
+
+.editorial--quiet-trial ::selection {
+  background: rgba(44, 70, 245, 0.22);
+  color: var(--ink);
+}
+
+.editorial--quiet-trial .editorial-wrap {
+  max-width: 1200px;
+  padding: 0 clamp(20px, 4vw, 48px);
+}
+
+/* Canvas & atmosphere — keep motion, lighten for white page */
+.editorial--quiet-trial .editorial-bg {
+  opacity: 1;
+  background:
+    radial-gradient(circle at 78% 8%, rgba(44, 70, 245, 0.06), transparent 45%),
+    radial-gradient(circle at 5% 80%, rgba(44, 70, 245, 0.04), transparent 40%);
+}
+
+.editorial--quiet-trial .editorial-gold-orb--main {
+  background: radial-gradient(circle, rgba(44, 70, 245, 0.08) 0%, transparent 68%);
+}
+
+.editorial--quiet-trial .editorial-gold-orb--soft {
+  background: radial-gradient(circle, rgba(44, 70, 245, 0.06) 0%, transparent 68%);
+}
+
+.editorial--quiet-trial .editorial-starfield {
+  opacity: 0.12;
+  mix-blend-mode: multiply;
+}
+
+.editorial--quiet-trial .editorial-hero-neural,
+.editorial--quiet-trial .editorial-hero-mesh {
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+}
+
+/* Intro */
+.editorial--quiet-trial .editorial-intro {
+  background: #ffffff;
+}
+
+.editorial--quiet-trial .editorial-intro::before {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(44, 70, 245, 0.1), transparent 52%),
+    radial-gradient(circle at 50% 100%, rgba(44, 70, 245, 0.05), transparent 45%);
+}
+
+.editorial--quiet-trial .editorial-intro::after {
+  opacity: 0.2;
+  background-image:
+    linear-gradient(rgba(17, 17, 19, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 17, 19, 0.06) 1px, transparent 1px);
+}
+
+.editorial--quiet-trial .editorial-intro-field {
+  color: rgba(44, 70, 245, 0.35);
+}
+
+.editorial--quiet-trial .editorial-intro-emblem {
+  color: #111113;
+}
+
+.editorial--quiet-trial .editorial-intro-name {
+  color: var(--ink);
+  font-family: var(--heading);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.editorial--quiet-trial .editorial-intro-role {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+/* Nav */
+.editorial--quiet-trial .editorial-nav.solid {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.editorial--quiet-trial .editorial-brand {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.editorial--quiet-trial .editorial-navlinks {
+  font-size: 14px;
+}
+
+.editorial--quiet-trial .editorial-navlinks a:hover {
+  color: var(--accent);
+}
+
+/* Quiet-scale typography */
+.editorial--quiet-trial .editorial-kicker,
+.editorial--quiet-trial .editorial-eyebrow,
+.editorial--quiet-trial .editorial-process-eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--muted);
+}
+
+.editorial--quiet-trial .editorial-kicker::after {
+  background: var(--line);
+  opacity: 1;
+  max-width: 120px;
+}
+
+.editorial--quiet-trial .editorial-hero-title {
+  font-family: var(--heading);
+  font-weight: 500;
+  font-size: clamp(44px, 6.6vw, 96px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.editorial--quiet-trial .editorial-hero-tagline {
+  font-family: var(--body);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #4a4a52;
+  letter-spacing: -0.01em;
+}
+
+.editorial--quiet-trial .editorial-hero-tagline-sub {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.editorial--quiet-trial .editorial-hero-title em,
+.editorial--quiet-trial .editorial-hero-row em,
+.editorial--quiet-trial .editorial-exp-title-word em,
+.editorial--quiet-trial .editorial-story-em,
+.editorial--quiet-trial .editorial-build-title em {
+  color: var(--accent);
+}
+
+.editorial--quiet-trial .editorial-exp-title,
+.editorial--quiet-trial .editorial-story-heading,
+.editorial--quiet-trial .editorial-build-title,
+.editorial--quiet-trial .editorial-outcomes-title,
+.editorial--quiet-trial .editorial-numbers-title,
+.editorial--quiet-trial .editorial-process-ghost,
+.editorial--quiet-trial .editorial-stack-title,
+.editorial--quiet-trial .editorial-gallery-title,
+.editorial--quiet-trial .editorial-cwrap .big {
+  font-family: var(--heading);
+  font-weight: 500;
+  font-size: clamp(32px, 3.6vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.editorial--quiet-trial .editorial-story-heading {
+  font-style: normal;
+}
+
+.editorial--quiet-trial .editorial-story-body,
+.editorial--quiet-trial .editorial-build-desc,
+.editorial--quiet-trial .editorial-xbullets li,
+.editorial--quiet-trial .editorial-process-card-desc,
+.editorial--quiet-trial .editorial-case-body p,
+.editorial--quiet-trial .editorial-cwrap .sub {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #4a4a52;
+}
+
+.editorial--quiet-trial .editorial-exp-sub,
+.editorial--quiet-trial .editorial-exp-card-grid .editorial-xtags span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Light surfaces on cards */
+.editorial--quiet-trial .editorial-exp-card {
+  box-shadow: 0 18px 48px rgba(17, 17, 19, 0.06);
+}
+
+.editorial--quiet-trial .editorial-exp-card::after,
+.editorial--quiet-trial .editorial-case--bordered::after {
+  background: linear-gradient(165deg, #ffffff, #f8f8fa);
+}
+
+.editorial--quiet-trial .editorial-exp-card::before,
+.editorial--quiet-trial .editorial-case--bordered::before {
+  background: conic-gradient(
+    from var(--outcomes-border-angle),
+    var(--accent) 0%,
+    #ffffff 14%,
+    var(--accent-soft) 28%,
+    #ffffff 42%,
+    var(--accent) 56%,
+    #ffffff 70%,
+    var(--accent-soft) 84%,
+    var(--accent) 100%
+  );
+}
+
+.editorial--quiet-trial .editorial-exp-card-shell,
+.editorial--quiet-trial .editorial-case-shell {
+  background: var(--bg);
+}
+
+.editorial--quiet-trial .editorial-section--outcomes .editorial-case.is-active .editorial-case-shell {
+  background: linear-gradient(90deg, rgba(44, 70, 245, 0.06), transparent 70%);
+}
+
+.editorial--quiet-trial .editorial-cwrap .big {
+  font-size: clamp(40px, 6vw, 84px);
+  font-style: normal;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.editorial--quiet-trial .editorial-contact-accent,
+.editorial--quiet-trial .editorial-cwrap .big em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.editorial--quiet-trial .editorial-exp-pulse-dot {
+  box-shadow: 0 0 12px rgba(44, 70, 245, 0.35);
+}
+
+.editorial--quiet-trial .editorial-exp-pulse-ring {
+  border-color: rgba(44, 70, 245, 0.45);
+}
+
+.editorial--quiet-trial .editorial-exp-pulse-line {
+  background: linear-gradient(90deg, rgba(44, 70, 245, 0.5), var(--line));
+}
+
+.editorial--quiet-trial .editorial-hero-resume,
+.editorial--quiet-trial .editorial-resume-btn {
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.editorial--quiet-trial .editorial-navlinks .av {
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.editorial--quiet-trial .editorial-navlinks .av-pulse {
+  background: var(--green);
+}
+
+@media (max-width: 768px) {
+  .editorial--quiet-trial .editorial-hero-title {
+    font-size: clamp(36px, 9vw, 52px);
+  }
+}

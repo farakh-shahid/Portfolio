@@ -1,0 +1,12 @@
+[
+  {"file": "home", "kicker": "Technical Lead & Software Architect · Distributed IoT and AI platforms", "title": "Muhammad Farrukh", "sub": "I lead the teams that build cloud platforms at scale — from IoT pipelines to production AI.",
+   "metrics": [["30,000+", "IoT devices"], ["3–4M", "messages / day"], ["98%", "faster APIs"]]},
+  {"file": "solar-iot-platform", "kicker": "Case study 01 · Terrasmart", "title": "Solar IoT Telemetry Platform", "sub": "3–4 million messages a day from 30,000+ devices",
+   "metrics": [["60%+", "database performance"], ["40%", "faster Lambdas"], ["400+", "solar sites"]]},
+  {"file": "ai-meeting-intelligence", "kicker": "Case study 02 · Futurenostics", "title": "AI Meeting Intelligence & RAG", "sub": "LLM pipelines and retrieval in enterprise production",
+   "metrics": [["50–100", "transcripts / week"], ["RAG", "PostgreSQL + pgvector"], ["7", "engineers led"]]},
+  {"file": "ai-platform", "kicker": "Case study 03 · AI Platform", "title": "Governed AI on a Multi-Tenant SaaS", "sub": "AI that proposes, people who approve",
+   "metrics": [["Built", "in-app AI agent"], ["Designed", "MCP & A2A"], ["1 core", "every assistant"]]},
+  {"file": "healthcare-platform", "kicker": "Case study 04 · Devsinc", "title": "Healthcare Management Platform", "sub": "From ~10 seconds to 200 milliseconds",
+   "metrics": [["98%", "faster APIs"], ["200ms", "down from ~10s"], ["HIPAA", "aligned security"]]}
+]
