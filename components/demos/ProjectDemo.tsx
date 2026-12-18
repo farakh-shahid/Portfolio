@@ -60,21 +60,42 @@ export const DEMOS: Record<string, DemoEntry> = {
   meridian: { name: "Meridian Chart", url: "meridian.example/chart", C: lazyDemo("meridian"), screens: sc(["schedule", "Clinic schedule"], ["summary", "Patient summary"], ["info", "Patient information"], ["insurance", "Insurance & consents"], ["labs", "Labs & results"], ["meds", "Medications"], ["notes", "Notes & care plan"]) },
 };
 
-const FAMILIES = ["Plus Jakarta Sans", "IBM Plex Sans", "IBM Plex Mono", "DM Sans", "Space Grotesk", "JetBrains Mono", "Sora", "Manrope", "Source Sans 3"];
+const FAMILIES: [string, string[]][] = [
+  ["Plus Jakarta Sans", ["400", "500", "600", "700", "800"]],
+  ["IBM Plex Sans", ["400", "600"]], ["IBM Plex Mono", ["400"]], ["DM Sans", ["400", "600"]],
+  ["Space Grotesk", ["400", "600"]], ["JetBrains Mono", ["400", "500"]], ["Sora", ["400", "600"]],
+  ["Manrope", ["400", "600"]], ["Source Sans 3", ["400", "600"]],
+];
+type Idle = (cb: () => void, o?: { timeout: number }) => number;
+/** Run `fn` when the browser is idle (or soon, where requestIdleCallback is missing). */
+export const whenIdle = (fn: () => void, timeout = 1500) => {
+  const ric = typeof window !== "undefined" ? (window as Window & { requestIdleCallback?: Idle }).requestIdleCallback : undefined;
+  if (ric) ric(fn, { timeout }); else window.setTimeout(fn, 200);
+};
+
 let preloaded = false;
+let ready: () => void = () => {};
+/** Resolves once every product's code and fonts have been fetched by preloadDemos. */
+export const demosReady: Promise<void> = new Promise((r) => { ready = r; });
 /**
  * Fetch every product's code and fonts in the background, so switching products shows a finished
  * window straight away instead of an empty frame while a chunk and its typeface download.
+ * One product per idle period: evaluating all of them at once used to cost ~170ms of frames,
+ * which a visitor felt as stutter if it happened while they were scrolling.
  */
 export function preloadDemos() {
   if (preloaded || typeof window === "undefined") return;
   preloaded = true;
-  const run = () =>
-    Promise.all((Object.keys(LOAD) as (keyof typeof LOAD)[]).map((k) => fetchDemo(k).catch(() => null))).then(() => {
-      FAMILIES.forEach((f) => ["400", "600"].forEach((w) => document.fonts?.load(`${w} 13px "${f}"`).catch(() => {})));
-    });
-  const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
-  if (ric) ric(run, { timeout: 1500 }); else window.setTimeout(run, 300);
+  const keys = Object.keys(LOAD) as (keyof typeof LOAD)[];
+  const next = (i: number) => {
+    if (i >= keys.length) {
+      Promise.all(FAMILIES.flatMap(([f, ws]) => ws.map((w) => document.fonts?.load(`${w} 13px "${f}"`).catch(() => null))))
+        .finally(() => ready());
+      return;
+    }
+    whenIdle(() => { fetchDemo(keys[i]).catch(() => null).finally(() => next(i + 1)); });
+  };
+  next(0);
 }
 
 export const hasDemo = (slug: string) => slug in DEMOS;

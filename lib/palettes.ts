@@ -95,6 +95,12 @@ export const palettes: Palette[] = [
     dark: { bg: "#050709", bg2: "#0a0e12", panel: "#10161b", ink: "#eef4f7", muted: "#a3b3bc", dim: "#74858f", accent: "#7cc8df", accent2: "#5b8fc4", warm: "#d9bf8f", orbs: ["#0f5a70", "#1e4775", "#0b3344"], orbOpacity: 0.8 },
     light: { bg: "#e8eef1", bg2: "#dde6ea", panel: "#f7fafb", ink: "#0c1418", muted: "#435259", dim: "#58676f", accent: "#1c6a85", accent2: "#2d5c90", warm: "#86642a", orbs: ["#8fcbdd", "#a3bfe4", "#bfe2ec"], orbOpacity: 0.9 },
   },
+  {
+    // Soft lavender, coral and deep indigo: bright, friendly gradients on a near-white canvas.
+    id: "iris-bloom", name: "Iris Bloom", mood: "Lavender, coral and deep indigo",
+    dark: { bg: "#100d1c", bg2: "#161226", panel: "#1d1830", ink: "#f3f0fb", muted: "#b6b0d2", dim: "#8f89b0", accent: "#ab9cff", accent2: "#f59ac0", warm: "#ffb59a", orbs: ["#4b36a8", "#8a3d8f", "#2d2a7a"], orbOpacity: 0.75 },
+    light: { bg: "#faf9fc", bg2: "#f3f0fa", panel: "#ffffff", ink: "#1b1630", muted: "#4f4868", dim: "#655e80", accent: "#4f33b3", accent2: "#b3357a", warm: "#a8481f", orbs: ["#c9c1ff", "#f7c3d6", "#e4dcff"], orbOpacity: 0.95 },
+  },
 ];
 
 export const surfaces = [

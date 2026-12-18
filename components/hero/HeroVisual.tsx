@@ -22,8 +22,9 @@ const MorphVisual = dynamic(() => import("@/components/hero/MorphVisual"), { ssr
 const TerrainVisual = dynamic(() => import("@/components/hero/TerrainVisual"), { ssr: false });
 
 export const HERO_VISUALS = [
-  { id: "constellation", name: "Stack in 3D", tag: "Case-study stacks on tilted orbits", title: "My stack in 3D", hint: "Drag to spin · click a technology", isNew: false },
+  { id: "orbit", name: "Stack orbit", tag: "Three flat rings of skills", title: "Skills in orbit", hint: "Hover a ring", isNew: false },
   { id: "pipeline", name: "Edge to AI", tag: "The path a signal travels through systems I’ve owned, with real numbers", title: "Edge to AI", hint: "Click a stage to open its case study", isNew: true },
+  { id: "constellation", name: "Stack in 3D", tag: "Case-study stacks on tilted orbits", title: "My stack in 3D", hint: "Drag to spin · click a technology", isNew: false },
   { id: "terrain", name: "Telemetry terrain", tag: "A day of load as a 3D landscape", title: "A day of telemetry", hint: "Hover the terrain for the hour", isNew: false },
   { id: "morph", name: "Particle morph", tag: "7+ years → system graph → globe", title: "From one engineer to global systems", hint: "Move your pointer through the particles", isNew: false },
   { id: "governance", name: "AI governance", tag: "Allowed, approved and blocked calls on a loop", title: "Governed AI, live", hint: "Allowed, approved and blocked calls", isNew: false },
@@ -32,12 +33,11 @@ export const HERO_VISUALS = [
   { id: "decision", name: "Decision engine", tag: "Real trade-offs from my decision log", title: "Decisions I’ve made", hint: "Real trade-offs from my decision log", isNew: false },
   { id: "layers", name: "Layer stack", tag: "Edge to AI as stacked glass layers", title: "The platform, layer by layer", hint: "Hover a layer", isNew: false },
   { id: "command", name: "Command center", tag: "Leadership dashboard from real numbers", title: "Engineering command center", hint: "Real numbers only", isNew: false },
-  { id: "orbit", name: "Stack orbit", tag: "Three flat rings of skills", title: "Skills in orbit", hint: "Hover a ring", isNew: false },
   { id: "graph", name: "System map", tag: "Live architecture graph", title: "Systems I build", hint: "Hover a node", isNew: false },
   { id: "agent", name: "AI agent", tag: "A chat that ends in an approval", title: "An AI agent with a human in the loop", hint: "The AI suggests, a person approves", isNew: false },
 ] as const;
 export type HeroVisualId = (typeof HERO_VISUALS)[number]["id"];
-const KEY = "mf-hero-visual-v7";
+const KEY = "mf-hero-visual-v8";
 
 /** The right-hand hero card. In review mode a switcher lets you flip between visual concepts. */
 export default function HeroVisual() {

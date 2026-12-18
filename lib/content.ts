@@ -15,7 +15,7 @@ export const profile = {
   summary:
     "Technical Lead and Senior Full-Stack Software Engineer with 7+ years of experience designing, building and scaling production-grade web applications, cloud-native platforms, distributed systems and AI-powered solutions across renewable energy, IoT, SaaS, healthcare, travel and e-commerce.",
   email: "farrukh.dev00@gmail.com",
-  linkedin: "https://www.linkedin.com/in/farrukh-dev/",
+  linkedin: "https://www.linkedin.com/in/muhammadfarrukh-dev/",
   // Add your GitHub profile URL here to show GitHub links across the site.
   github: "",
   /**
@@ -36,7 +36,7 @@ export const profile = {
 export const siteSettings = {
   themeStudio: true,
   /** Right-hand hero card — one of the ids in HERO_VISUALS (components/hero/HeroVisual.tsx). */
-  heroVisual: "constellation" as import("@/components/hero/HeroVisual").HeroVisualId,
+  heroVisual: "orbit" as import("@/components/hero/HeroVisual").HeroVisualId,
   /** Show the switcher under the hero card (for reviewing the options). Set false before launch. */
   heroVisualSwitcher: true,
 
@@ -870,6 +870,14 @@ export type Role = {
   architecture: string[];
   impact: string[];
   stack: string[];
+  /** How wide the role's scope was: 1 features, 2 systems, 3 teams, 4 technical direction. */
+  scope: 1 | 2 | 3 | 4;
+  /** Headline numbers for the role, all from the resume. Plain numbers count up on screen. */
+  metrics: { value: string; label: string }[];
+  /** Case studies from this role (project slugs); the role card links to them. */
+  caseStudies?: string[];
+  /** A UI prototype that shows this kind of work, opened full screen when there's no case study. */
+  prototype?: string;
 };
 
 export const experience: Role[] = [
@@ -896,6 +904,9 @@ export const experience: Role[] = [
       "Faster incident resolution through CloudWatch-led root-cause analysis.",
     ],
     stack: ["AWS IoT Core", "MQTT", "Lambda", "SQS", "PostgreSQL", "Redis", "CloudWatch"],
+    scope: 4,
+    caseStudies: ["solar-iot-platform"],
+    metrics: [{ value: "30,000+", label: "IoT devices" }, { value: "60%+", label: "faster database" }, { value: "40%", label: "faster Lambda" }],
   },
   {
     company: "Futurenostics",
@@ -919,44 +930,61 @@ export const experience: Role[] = [
       "Root-cause fixes across services, APIs, databases and cloud infrastructure.",
     ],
     stack: ["NestJS", "Express", "Azure AI Foundry", "pgvector", "PostgreSQL", "MongoDB", "MySQL"],
+    scope: 3,
+    caseStudies: ["ai-meeting-intelligence", "ai-platform"],
+    metrics: [{ value: "7", label: "engineers led" }, { value: "50–100", label: "transcripts a week" }, { value: "2", label: "clouds: AWS and Azure" }],
   },
   {
     company: "Devsinc",
     location: "San Francisco, US",
     title: "Senior Software Engineer",
     period: "Jun 2022 — May 2024",
-    summary: "Built enterprise healthcare and HR applications across the stack.",
+    summary: "Built enterprise healthcare and HR applications across the stack: patient records, appointments, user administration and secure access to health data.",
     leadership: [
-      "Owned backend integrations and API contracts with Stripe, cloud storage and auth providers.",
-      "Applied secure coding practices across healthcare and enterprise teams.",
+      "Owned backend integrations and API contracts with Stripe, cloud storage, auth providers and external APIs.",
+      "Set secure coding practices across teams: input validation, parameterised queries, SQL-injection and XSS protection.",
+      "Built full-stack features end to end in React, Next.js and Vue.js on Node.js, Express and NestJS services.",
     ],
     architecture: [
-      "Designed RESTful APIs for multi-tenant applications with authorisation and data isolation.",
-      "JWT authentication, RBAC, audit logging and HIPAA-aligned handling of sensitive data.",
-      "SSR applications with Next.js for performance and SEO.",
+      "Designed RESTful APIs for multi-tenant applications with authorisation and data isolation per tenant.",
+      "JWT authentication, RBAC, API authorisation, audit logging and HIPAA-aligned handling of sensitive data.",
+      "Server-side rendered Next.js applications for faster first load and better SEO.",
     ],
     impact: [
       "API response times from ~10s to 200ms (98% reduction) with PostgreSQL stored procedures.",
       "Lower database load through Redis caching, indexing and query optimisation.",
+      "More reliable data access across PostgreSQL, MySQL and MongoDB with tuned queries and transactions.",
     ],
-    stack: ["React", "Next.js", "Vue.js", "Node.js", "NestJS", "PostgreSQL", "MongoDB", "MySQL"],
+    stack: ["React", "Next.js", "Vue.js", "Node.js", "NestJS", "PostgreSQL", "MySQL", "MongoDB", "Redis"],
+    scope: 2,
+    caseStudies: ["healthcare-platform"],
+    metrics: [{ value: "98%", label: "faster API responses" }, { value: "10s → 200ms", label: "response time" }, { value: "HIPAA", label: "aligned security" }],
   },
   {
     company: "Bitnine Global",
     location: "Vancouver, CA",
     title: "Software Engineer",
     period: "Feb 2020 — Jun 2022",
-    summary: "Led frontend for a production Next.js platform and shipped full-stack applications.",
-    leadership: ["Led frontend development for the production Next.js platform."],
+    summary: "Led frontend for a production Next.js platform, and built and deployed full-stack applications on React, Node.js and Express.",
+    leadership: [
+      "Led frontend development for the production Next.js platform: responsive, high-performance interfaces.",
+      "Set shared UI patterns through reusable React component libraries used across multiple projects.",
+      "Deployed the Next.js applications to production on Vercel.",
+    ],
     architecture: [
-      "Designed reusable React component libraries used across multiple projects.",
-      "Structured error handling, validation, logging and API middleware across services.",
+      "Reusable React component libraries that cut duplicate code and sped up feature delivery.",
+      "Express APIs with structured error handling, validation, logging and middleware.",
+      "State management with Redux, React Query and Zustand.",
     ],
     impact: [
       "20% overall system performance improvement through efficient code and optimised APIs.",
-      "Better maintainability with Redux, React Query and Zustand.",
+      "More reliable services and easier production debugging through structured logging.",
+      "Faster, more consistent delivery across projects from shared components.",
     ],
-    stack: ["Next.js", "React", "Node.js", "Express", "Redux", "React Query", "Zustand"],
+    stack: ["Next.js", "React", "Node.js", "Express", "Redux", "React Query", "Zustand", "Vercel"],
+    scope: 1,
+    prototype: "tessera",
+    metrics: [{ value: "20%", label: "system performance gain" }, { value: "Next.js", label: "frontend lead, in production" }],
   },
 ];
 

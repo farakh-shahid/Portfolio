@@ -403,38 +403,47 @@ export default function ArchDiagram({ sys, compact = false }: { sys: ArchSystem;
             </div>
           </div>
         ) : (
-          <div className="grid gap-8 md:grid-cols-[1fr_320px]">
-            <div>
-              {view === "before" && sys.before ? (
-                <div className="mb-8 grid gap-3 sm:grid-cols-2">
-                  <p className="rounded-2xl border border-dashed border-warm/50 p-4 text-sm leading-relaxed text-ink/85"><T s={sys.before.summary} /></p>
-                  <p className="rounded-2xl border border-accent/40 bg-accent/5 p-4 text-sm leading-relaxed text-ink/85"><T s={sys.before.afterSummary} /></p>
+          // Every component's details share one grid cell and only the selected one is visible, so
+          // the panel keeps the height of the longest entry. Hovering the diagram while the page
+          // scrolls then never changes the page height (which used to shift every section below).
+          <div className="grid">
+            {nodes.map((n) => (
+              <div key={n.id} style={{ gridArea: "1 / 1" }} className={n.id === node.id ? "" : "invisible"} aria-hidden={n.id === node.id ? undefined : true}>
+              <div className="grid gap-8 md:grid-cols-[1fr_320px]">
+                <div>
+                  {view === "before" && sys.before ? (
+                    <div className="mb-8 grid gap-3 sm:grid-cols-2">
+                      <p className="rounded-2xl border border-dashed border-warm/50 p-4 text-sm leading-relaxed text-ink/85"><T s={sys.before.summary} /></p>
+                      <p className="rounded-2xl border border-accent/40 bg-accent/5 p-4 text-sm leading-relaxed text-ink/85"><T s={sys.before.afterSummary} /></p>
+                    </div>
+                  ) : null}
+                  <p className="font-mono text-[11px] text-dim">SELECTED COMPONENT</p>
+                  <h4 className="mt-3 flex flex-wrap items-center gap-3 text-2xl font-semibold tracking-[-0.03em]">
+                    {n.label}
+                    <span className="font-mono text-xs font-normal text-accent">{n.sub}</span>
+                    {n.status ? <StatusBadge state={n.status} /> : null}
+                  </h4>
+                  <p className="mt-4 max-w-2xl leading-relaxed text-ink/85">{visible(n.detail) ? <T s={n.detail} /> : null}</p>
                 </div>
-              ) : null}
-              <p className="font-mono text-[11px] text-dim">SELECTED COMPONENT</p>
-              <h4 className="mt-3 flex flex-wrap items-center gap-3 text-2xl font-semibold tracking-[-0.03em]">
-                {node.label}
-                <span className="font-mono text-xs font-normal text-accent">{node.sub}</span>
-                {node.status ? <StatusBadge state={node.status} /> : null}
-              </h4>
-              <p className="mt-4 max-w-2xl leading-relaxed text-ink/85">{visible(node.detail) ? <T s={node.detail} /> : null}</p>
-            </div>
-            <div>
-              <p className="font-mono text-[11px] text-dim">CONNECTS TO</p>
-              <ul className="mt-3 flex flex-wrap gap-1.5">
-                {edges.filter(([a, b]) => a === node.id || b === node.id).map(([a, b]) => {
-                  const other = byId.get(a === node.id ? b : a)!;
-                  const note = view === "after" ? noteFor(a, b) : undefined;
-                  return (
-                    <li key={`${a}-${b}`}>
-                      <button type="button" onClick={() => setSel(other.id)} className="rounded-full border border-fg/10 px-3 py-1.5 text-xs text-muted transition-colors hover:border-accent hover:text-ink">
-                        {other.label}{note ? <span className="ml-1.5 font-mono text-[10px] text-accent">{clean(note.text)}</span> : null}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
+                <div>
+                  <p className="font-mono text-[11px] text-dim">CONNECTS TO</p>
+                  <ul className="mt-3 flex flex-wrap gap-1.5">
+                    {edges.filter(([a, b]) => a === n.id || b === n.id).map(([a, b]) => {
+                      const other = byId.get(a === n.id ? b : a)!;
+                      const note = view === "after" ? noteFor(a, b) : undefined;
+                      return (
+                        <li key={`${a}-${b}`}>
+                          <button type="button" onClick={() => setSel(other.id)} className="rounded-full border border-fg/10 px-3 py-1.5 text-xs text-muted transition-colors hover:border-accent hover:text-ink">
+                            {other.label}{note ? <span className="ml-1.5 font-mono text-[10px] text-accent">{clean(note.text)}</span> : null}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              </div>
+              </div>
+            ))}
           </div>
         )}
       </aside>

@@ -85,7 +85,7 @@ function ResumeDoc() {
         <p className="mt-4 text-lg text-muted">Technical Lead · Senior Full-Stack Engineer · Backend &amp; Cloud Architecture</p>
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
           <a href={`mailto:${profile.email}`} className="flex items-center gap-2 text-ink hover:text-accent"><Mail className="h-4 w-4" />{profile.email}</a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-ink hover:text-accent"><LinkedInIcon className="h-4 w-4" />linkedin.com/in/farrukh-dev</a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-ink hover:text-accent"><LinkedInIcon className="h-4 w-4" />linkedin.com/in/muhammadfarrukh-dev</a>
         </div>
       </header>
 

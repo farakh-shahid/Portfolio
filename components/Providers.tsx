@@ -8,7 +8,7 @@ import { projects, siteSettings } from "@/lib/content";
 type Overlay = { kind: "case"; slug: string } | { kind: "resume" } | null;
 
 type AppCtx = {
-  scrollTo: (target: string | number) => void;
+  scrollTo: (target: string | number, opts?: { duration?: number }) => void;
   overlay: Overlay;
   openCase: (slug: string) => void;
   openResume: () => void;
@@ -72,6 +72,34 @@ export default function Providers({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("load", refresh);
   }, []);
 
+  // Safety net: if anything changes the page height after load (a panel opening, content that
+  // loads late), every pinned section further down would start at a stale position and jerk.
+  // Re-measure once the height has settled. Pin spacers change the height during a refresh, so
+  // changes made while ScrollTrigger is refreshing are ignored.
+  useEffect(() => {
+    let last = document.documentElement.scrollHeight;
+    let timer = 0;
+    let refreshing = false;
+    const onInit = () => { refreshing = true; };
+    const onDone = () => { refreshing = false; last = document.documentElement.scrollHeight; };
+    ScrollTrigger.addEventListener("refreshInit", onInit);
+    ScrollTrigger.addEventListener("refresh", onDone);
+    const ro = new ResizeObserver(() => {
+      const h = document.documentElement.scrollHeight;
+      if (h === last || refreshing) { last = h; return; }
+      last = h;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => { ScrollTrigger.refresh(); last = document.documentElement.scrollHeight; }, 250);
+    });
+    ro.observe(document.body);
+    return () => {
+      ro.disconnect();
+      window.clearTimeout(timer);
+      ScrollTrigger.removeEventListener("refreshInit", onInit);
+      ScrollTrigger.removeEventListener("refresh", onDone);
+    };
+  }, []);
+
   // URL ⇄ overlay sync (deep links + browser back button).
   useEffect(() => {
     const sync = () => setOverlay(overlayFromLocation());
@@ -89,11 +117,11 @@ export default function Providers({ children }: { children: ReactNode }) {
   };
   const homeUrl = () => (HASH_ROUTES ? window.location.pathname + window.location.search : "/");
 
-  const scrollTo = useCallback((target: string | number) => {
+  const scrollTo = useCallback((target: string | number, opts?: { duration?: number }) => {
     const el = typeof target === "string" ? document.getElementById(target) : null;
     const dest = typeof target === "number" ? target : el;
     if (dest === null) return;
-    if (lenisRef.current) lenisRef.current.scrollTo(dest, { offset: typeof target === "string" ? -72 : 0, duration: 1.4 });
+    if (lenisRef.current) lenisRef.current.scrollTo(dest, { offset: typeof target === "string" ? -72 : 0, duration: opts?.duration ?? 1.4 });
     else if (typeof dest === "number") window.scrollTo({ top: dest, behavior: "smooth" });
     else dest.scrollIntoView({ behavior: "smooth" });
   }, []);

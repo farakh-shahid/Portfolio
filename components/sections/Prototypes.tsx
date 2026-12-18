@@ -24,13 +24,18 @@ export default function Prototypes() {
   const first = useRef(true);
   useReveal(root);
 
-  // Start fetching every product well before the section scrolls into view.
+  // Fetch every product while the visitor is still near the top of the page (shortly after load,
+  // in idle time), not while they scroll towards this section, where the work showed as stutter.
+  // Coming close to the section still starts it, for anyone who scrolls down immediately.
   useEffect(() => {
     const el = root.current;
     if (!el) return;
+    let timer = 0;
+    const soon = () => { timer = window.setTimeout(preloadDemos, 1800); };
+    if (document.readyState === "complete") soon(); else window.addEventListener("load", soon, { once: true });
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { preloadDemos(); io.disconnect(); } }, { rootMargin: "1500px 0px" });
     io.observe(el);
-    return () => io.disconnect();
+    return () => { io.disconnect(); window.clearTimeout(timer); window.removeEventListener("load", soon); };
   }, []);
 
   const items = prototypes.filter((u) => projects.some((p) => protoSlugs(u).includes(p.slug)) && DEMOS[u.id]);
@@ -38,6 +43,21 @@ export default function Prototypes() {
   const p = ui ? projects.find((x) => protoSlugs(ui).includes(x.slug)) : undefined;
   const multi = ui ? protoSlugs(ui).length > 1 : false;
   const go = (d: number) => { setScreen(undefined); setIdx((i) => (i + d + items.length) % items.length); };
+  // Other sections can ask for a product full screen: window.dispatchEvent(new CustomEvent("mf:open-prototype", { detail: "tessera" })).
+  const itemsRef = useRef(items);
+  itemsRef.current = items;
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      const i = itemsRef.current.findIndex((it) => it.id === id);
+      if (i < 0) return;
+      setScreen(undefined);
+      setIdx(i);
+      setOpen(true);
+    };
+    window.addEventListener("mf:open-prototype", onOpen);
+    return () => window.removeEventListener("mf:open-prototype", onOpen);
+  }, []);
 
   // Slide transition: the main window rises in, the side screens slide in from each side.
   useEffect(() => {

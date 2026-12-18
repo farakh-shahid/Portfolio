@@ -1,8 +1,8 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { DEMOS, Chrome } from "@/components/demos/ProjectDemo";
+import { DEMOS, Chrome, demosReady, whenIdle } from "@/components/demos/ProjectDemo";
 import { Scaled, useInView } from "@/components/demos/kit";
 
 /**
@@ -38,6 +38,15 @@ export default function Showcase({ id, stack, screenStack, tab, onExpand, onScre
   const items = useRef<Record<string, HTMLDivElement | null>>({});
   const lastD = useRef<Record<string, number>>({});
   const inView = useInView(box, "120px");
+  // Build the product screens once, in idle time after their code has loaded, and keep them: building
+  // them as they scrolled into view cost ~100ms of frames, and it repeated on every pass.
+  const [built, setBuilt] = useState(false);
+  useEffect(() => { if (inView) setBuilt(true); }, [inView]);
+  useEffect(() => {
+    let live = true;
+    demosReady.then(() => whenIdle(() => { if (live) setBuilt(true); }, 3000));
+    return () => { live = false; };
+  }, []);
   const screens = d?.screens ?? [];
   const n = screens.length;
   const [i, setI] = useState(() => Math.max(0, screens.findIndex((s) => s.id === tab)));
@@ -99,7 +108,7 @@ export default function Showcase({ id, stack, screenStack, tab, onExpand, onScre
                 <div className={center ? "h-full w-full" : "pointer-events-none h-full w-full"}>
                   <Scaled w={DW} h={DH}>
                     <Chrome title={d.name} url={s.label} onExpand={center ? () => onExpand(s.id) : undefined}>
-                      {inView ? <C mode="full" active={center && inView} tab={s.id} /> : null}
+                      {built ? <C mode="full" active={center && inView} tab={s.id} /> : null}
                     </Chrome>
                   </Scaled>
                 </div>

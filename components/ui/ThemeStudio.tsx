@@ -14,6 +14,8 @@ const MODES: { mode: ThemeMode; label: string; Icon: typeof Sun }[] = [
   { mode: "dark", label: "Dark", Icon: Moon },
 ];
 const SCOPE_KEY = "mf-cycle-scope";
+const AUTO_KEY = "mf-auto-cycle";
+const AUTO_MS = 15 * 1000;
 
 /** A miniature of the page drawn in one palette + scheme, so cards compare real compositions. */
 function Mini({ c, dark }: { c: SchemeColors; dark: boolean }) {
@@ -67,13 +69,39 @@ export default function ThemeStudio() {
   const list = useShortlist ? palettes.filter((p) => favs.includes(p.id)) : palettes;
   const pos = list.findIndex((p) => p.id === palette);
 
+  const [auto, setAuto] = useState(true);
   useEffect(() => {
-    try { if (localStorage.getItem(SCOPE_KEY) === "shortlist") setScope("shortlist"); } catch { /* ignore */ }
+    try {
+      if (localStorage.getItem(SCOPE_KEY) === "shortlist") setScope("shortlist");
+      if (localStorage.getItem(AUTO_KEY) === "off") setAuto(false);
+    } catch { /* ignore */ }
   }, []);
   const changeScope = (s: "all" | "shortlist") => {
     setScope(s);
     try { localStorage.setItem(SCOPE_KEY, s); } catch { /* ignore */ }
   };
+  const toggleAuto = () => {
+    setAuto((on) => {
+      try { localStorage.setItem(AUTO_KEY, on ? "off" : "on"); } catch { /* ignore */ }
+      return !on;
+    });
+  };
+
+  // Picking a palette by hand restarts the 15s clock. In a background tab the change waits
+  // until the visitor comes back, so they see it happen.
+  useEffect(() => {
+    if (!auto) return;
+    const next = () => themeActions.cycle(1, useShortlist);
+    const onVisible = () => { if (!document.hidden) next(); };
+    const timer = window.setTimeout(() => {
+      if (document.hidden) document.addEventListener("visibilitychange", onVisible);
+      else next();
+    }, AUTO_MS);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [auto, palette, useShortlist]);
 
   // Keyboard: [ and ] flip palettes, Esc closes the panel.
   useEffect(() => {
@@ -247,6 +275,21 @@ export default function ThemeStudio() {
             <p className="mt-2 text-xs leading-relaxed text-muted">
               Star palettes to shortlist them, then flip between them with ‹ › at the top of this panel or the <kbd className="rounded border border-fg/15 px-1 font-mono">[</kbd> <kbd className="rounded border border-fg/15 px-1 font-mono">]</kbd> keys while you scroll.
             </p>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={auto}
+              onClick={toggleAuto}
+              className="mt-3 flex w-full items-center justify-between gap-3 rounded-2xl border border-fg/10 px-4 py-3 text-left transition-colors hover:border-fg/25"
+            >
+              <span>
+                <span className="block text-sm font-medium text-ink">Auto-change every 15 sec</span>
+                <span className="block text-xs text-muted">{useShortlist ? "Steps through your shortlist" : "Steps through all palettes"}</span>
+              </span>
+              <span className={`relative h-6 w-10 shrink-0 rounded-full transition-colors ${auto ? "bg-accent" : "bg-fg/15"}`} aria-hidden="true">
+                <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-bg shadow transition-transform ${auto ? "translate-x-[18px]" : "translate-x-0.5"}`} />
+              </span>
+            </button>
 
             <ul className="mt-4 grid grid-cols-2 gap-3">
               {palettes.map((p) => {
